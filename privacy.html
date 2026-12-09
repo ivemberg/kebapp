@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Generato da scripts/build_web.py: si modificano le bozze in docs/store/, non questo file. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informativa privacy di Kebapp</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root {
+  --yogurt: #FBF7F0; --crust: #FFFDF9; --ink: #1C1410; --muted: #5E5048;
+  --ember: #B83F0B; --line: #E7DED2;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --yogurt: #14100D; --crust: #211A16; --ink: #F4ECE4; --muted: #B9AA9E;
+    --ember: #FF8A3D; --line: #3A2F28;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--yogurt); color: var(--ink);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+header img { width: 48px; height: 48px; border-radius: 11px; }
+header a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 20px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 16px; }
+h2 { font-size: 21px; margin: 32px 0 8px; }
+a { color: var(--ember); }
+code { font-size: 15px; }
+li { margin: 4px 0; }
+blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--ember); background: var(--crust); }
+.table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--crust); }
+table { border-collapse: collapse; min-width: 640px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+nav.links { display: grid; gap: 12px; margin-top: 24px; }
+nav.links a {
+  display: block; padding: 16px; border-radius: 12px; background: var(--crust);
+  border: 1px solid var(--line); text-decoration: none; font-weight: 600;
+}
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+footer a { color: var(--muted); margin-right: 16px; }
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.png" alt=""><a href="index.html">Kebapp</a></header>
+<h1>Informativa privacy di Kebapp</h1>
+<p>Ultimo aggiornamento: [data]</p>
+<p>Titolare: [nome e indirizzo]. Contatto: [SUPPORT_EMAIL].</p>
+<h2>Quali dati, perché, per quanto</h2>
+<div class="table"><table><thead><tr><th>Dato</th><th>Perché</th><th>Dove</th><th>Quanto resta</th></tr></thead><tbody><tr><td>Identificativo dell&#x27;account Apple o Google e indirizzo email (con Google sempre; con Apple quello scelto dall&#x27;utente, anche l&#x27;indirizzo nascosto di Apple). L&#x27;app non lo mostra e non lo usa per scrivere all&#x27;utente</td><td>accesso, per votare e pubblicare</td><td>Supabase (UE, Francoforte)</td><td>finché l&#x27;account esiste</td></tr><tr><td>Nickname scelto</td><td>mostrato sulle recensioni e in classifica</td><td>Supabase</td><td>finché l&#x27;account esiste</td></tr><tr><td>Voti, recensioni, foto, locali aggiunti, segnalazioni, blocchi</td><td>il servizio stesso</td><td>Supabase</td><td>finché l&#x27;account esiste; i locali aggiunti restano senza autore</td></tr><tr><td>Posizione, solo se l&#x27;utente dà il permesso (senza, l&#x27;app parte da Milano)</td><td>mostrare i locali vicini e la classifica della zona</td><td>le coordinate del centro della ricerca, che con il permesso è la posizione dell&#x27;utente, vanno a Supabase a ogni ricerca e non vengono salvate</td><td>non conservata</td></tr><tr><td>Posizione di un locale aggiunto</td><td>aggiungere il locale alla mappa</td><td>Supabase, come posizione del locale insieme al suo autore. Se la mappa non è disponibile, è la posizione dell&#x27;utente nel momento dell&#x27;aggiunta</td><td>finché il locale esiste; se l&#x27;account viene eliminato il locale resta senza autore</td></tr><tr><td>Richiesta di titolarità di un locale: foto della prova (ricompressa, senza metadati) e nota facoltativa</td><td>verificare a mano che chi la chiede gestisca il locale</td><td>Supabase, in uno spazio privato visibile solo al richiedente e al gestore dell&#x27;app</td><td>finché l&#x27;account esiste</td></tr><tr><td>Risposte del titolare alle recensioni</td><td>mostrarle sotto la recensione</td><td>Supabase, pubbliche nell&#x27;app</td><td>finché il voto o l&#x27;account esistono</td></tr><tr><td>Registri tecnici delle richieste (indirizzo IP, ora, chiamata)</td><td>sicurezza e funzionamento del servizio</td><td>Supabase</td><td>per il periodo di conservazione dei registri di Supabase</td></tr><tr><td>Dati per la pubblicità (identificativo pubblicitario solo se consentito con ATT, dati del dispositivo)</td><td>banner pubblicitario, con il consenso raccolto dal modulo di Google</td><td>Google AdMob</td><td>secondo l&#x27;informativa di Google</td></tr></tbody></table></div>
+<p>Le foto vengono ridimensionate sul telefono e perdono i metadati, posizione GPS compresa, prima di essere caricate.</p>
+<h2>Pubblicità e consenso</h2>
+<p>Nei Paesi dove si applica il GDPR, il modulo di Google (User Messaging Platform) chiede il consenso al primo avvio; si cambia in qualsiasi momento da Profilo → Preferenze annunci. Senza consenso l&#x27;app può comunque mostrare annunci limitati: Google non usa dati personali per sceglierli né per la profilazione, e li tratta solo per gli scopi consentiti dal quadro TCF (ad esempio sicurezza e misura degli annunci). Su iOS l&#x27;identificativo pubblicitario si usa solo se l&#x27;utente lo consente nella richiesta di tracciamento di Apple.</p>
+<h2>Niente analytics</h2>
+<p>L&#x27;app non usa strumenti di analisi né di profilazione propri.</p>
+<h2>Diritti</h2>
+<p>Accesso, rettifica, cancellazione (anche dall&#x27;app: Profilo → Elimina account), limitazione, portabilità e opposizione scrivendo a [SUPPORT_EMAIL]; reclamo al Garante per la protezione dei dati personali.</p>
+<footer><a href="privacy.html" aria-current="page">Privacy</a><a href="termini.html">Termini d&#x27;uso</a><a href="cancella-account.html">Elimina account</a></footer>
+</main>
+</body>
+</html>
