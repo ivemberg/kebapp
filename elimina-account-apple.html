@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- Generato da scripts/build_web.py: si modificano le bozze in docs/store/, non questo file. -->
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elimina l&#x27;account se sei entrato con Apple</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root {
+  --yogurt: #FBF7F0; --crust: #FFFDF9; --ink: #1C1410; --muted: #5E5048;
+  --ember: #B83F0B; --line: #E7DED2;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --yogurt: #14100D; --crust: #211A16; --ink: #F4ECE4; --muted: #B9AA9E;
+    --ember: #FF8A3D; --line: #3A2F28;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--yogurt); color: var(--ink);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+header img { width: 48px; height: 48px; border-radius: 11px; }
+header a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 20px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 0 0 16px; }
+h2 { font-size: 21px; margin: 32px 0 8px; }
+a { color: var(--ember); }
+code { font-size: 15px; }
+li { margin: 4px 0; }
+blockquote { margin: 16px 0; padding: 4px 16px; border-left: 3px solid var(--ember); background: var(--crust); }
+.table { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--crust); }
+table { border-collapse: collapse; min-width: 640px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+nav.links { display: grid; gap: 12px; margin-top: 24px; }
+nav.links a {
+  display: block; padding: 16px; border-radius: 12px; background: var(--crust);
+  border: 1px solid var(--line); text-decoration: none; font-weight: 600;
+}
+.button {
+  display: inline-block; width: 100%; max-width: 360px; min-height: 52px; padding: 14px 20px;
+  border-radius: 12px; border: 0; font: inherit; font-weight: 600; cursor: pointer;
+}
+.button.dark { background: var(--ink); color: var(--yogurt); }
+.button.danger { background: #C62828; color: #fff; }
+.button.plain { background: transparent; color: var(--ember); }
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+footer a { color: var(--muted); margin-right: 16px; }
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.png" alt=""><a href="index.html">Kebapp</a></header>
+<h1>Elimina l&#x27;account se sei entrato con Apple</h1>
+<p>Su Android l'app non può confermare con Apple, quindi chi è entrato in
+Kebapp con Apple elimina l'account da qui. Accedi di nuovo con lo stesso
+account Apple: serve a dimostrare che l'account è tuo e a togliere a Kebapp
+l'accesso al tuo account Apple.</p>
+<section id="start">
+<p>Spariscono per sempre nickname, punti, voti, recensioni con le foto,
+segnalazioni e richieste di titolarità. I locali che hai aggiunto restano,
+senza il tuo nome.</p>
+<p><button id="apple" class="button dark">Accedi con Apple</button></p>
+</section>
+<section id="confirm" hidden>
+<p id="confirm-message"></p>
+<p>Vuoi eliminare il tuo account Kebapp? Non si può annullare.</p>
+<p><button id="delete" class="button danger">Elimina il mio account</button></p>
+<p><button id="cancel" class="button plain">Annulla</button></p>
+</section>
+<section id="working" hidden><p id="working-message" role="status">Un momento…</p></section>
+<section id="done" hidden><p id="done-message" role="status"></p></section>
+<section id="failed" hidden>
+<p id="failed-message" role="alert"></p>
+<p><button id="retry" class="button plain">Riprova</button></p>
+</section>
+<p>Se qualcosa non va, scrivi a <a href="mailto:kebapp.support@proton.me">kebapp.support@proton.me</a> con oggetto <strong>&quot;Elimina account&quot;</strong>. Gli altri modi per eliminare l'account sono nella pagina
+<a href="cancella-account.html">Elimina account</a>.</p>
+<script>
+const CONFIG = {"servicesId": "com.ivemberg.kebapp.web", "page": "https://ivemberg.github.io/kebapp/elimina-account-apple.html", "supabaseUrl": "https://prouswrzlsmhzhisyzkd.supabase.co", "supabaseKey": "sb_publishable_Zs6_ii0rh2V3BRd69Pgi_Q_LlgYkDIn"};
+const $ = (id) => document.getElementById(id);
+const steps = ["start", "confirm", "working", "done", "failed"];
+function show(step, message) {
+  for (const s of steps) $(s).hidden = s !== step;
+  if (message !== undefined) $(step + "-message").textContent = message;
+}
+function random() {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function sha256(text) {
+  const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(hash), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// 1. Accesso con Apple: si torna qui con codice e id_token nel frammento.
+$("apple").addEventListener("click", async () => {
+  const state = random(), nonce = random();
+  sessionStorage.setItem("kebapp-apple", JSON.stringify({ state, nonce }));
+  const params = new URLSearchParams({
+    client_id: CONFIG.servicesId,
+    redirect_uri: CONFIG.page,
+    response_type: "code id_token",
+    response_mode: "fragment",
+    state,
+    nonce: await sha256(nonce),
+  });
+  location.assign("https://appleid.apple.com/auth/authorize?" + params);
+});
+
+const ERRORS = {
+  apple_code_invalid: "L'accesso con Apple è scaduto. Riprova: hai 5 minuti per confermare.",
+  apple_account_mismatch: "L'account Apple non è quello di Kebapp con cui sei entrato. Riprova.",
+  apple_revoke_failed: "Apple non ha risposto. Riprova tra qualche minuto.",
+};
+const GENERIC = "Qualcosa non ha funzionato. Riprova, oppure scrivi al supporto.";
+
+let session = null;
+
+// 2. Ritorno da Apple: entra in Kebapp con l'id_token e chiede conferma.
+async function back() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (!hash.has("state")) return;
+  history.replaceState(null, "", location.pathname);
+  const saved = JSON.parse(sessionStorage.getItem("kebapp-apple") || "{}");
+  sessionStorage.removeItem("kebapp-apple");
+  if (hash.get("error") === "user_cancelled_authorize") return;
+  if (hash.get("error") || hash.get("state") !== saved.state || !hash.get("code") || !hash.get("id_token")) {
+    return show("failed", GENERIC);
+  }
+  show("working");
+  try {
+    const res = await fetch(CONFIG.supabaseUrl + "/auth/v1/token?grant_type=id_token", {
+      method: "POST",
+      headers: { apikey: CONFIG.supabaseKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ provider: "apple", id_token: hash.get("id_token"), nonce: saved.nonce }),
+    });
+    const json = await res.json();
+    if (!res.ok || !json.access_token) return show("failed", GENERIC);
+    // Un account creato adesso vuol dire che con questo Apple ID non c'era
+    // nessun account: lo si elimina lo stesso, così non resta niente.
+    const fresh = Date.now() - Date.parse(json.user.created_at) < 120000;
+    session = { token: json.access_token, code: hash.get("code"), fresh };
+    if (fresh) return remove();
+    show("confirm", json.user.email ? "Account Apple: " + json.user.email : "");
+  } catch {
+    show("failed", GENERIC);
+  }
+}
+
+// 3. Cancellazione, come dall'app: revoca Apple, foto, account.
+async function remove() {
+  show("working");
+  try {
+    const res = await fetch(CONFIG.supabaseUrl + "/functions/v1/delete-account", {
+      method: "POST",
+      headers: {
+        apikey: CONFIG.supabaseKey,
+        Authorization: "Bearer " + session.token,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ apple_authorization_code: session.code, apple_client: "web" }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) return show("failed", ERRORS[json.message] || GENERIC);
+    show("done", session.fresh
+      ? "Con questo Apple ID non c'era un account Kebapp: non c'è niente da eliminare."
+      : "Il tuo account Kebapp è stato eliminato, con voti, foto e segnalazioni. Kebapp non ha più accesso al tuo account Apple.");
+  } catch {
+    show("failed", GENERIC);
+  } finally {
+    session = null;
+  }
+}
+
+$("delete").addEventListener("click", remove);
+$("cancel").addEventListener("click", () => { session = null; show("start"); });
+$("retry").addEventListener("click", () => show("start"));
+back();
+</script>
+<footer><a href="privacy.html">Privacy</a><a href="termini.html">Termini d&#x27;uso</a><a href="cancella-account.html">Elimina account</a></footer>
+</main>
+</body>
+</html>

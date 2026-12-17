@@ -43,6 +43,13 @@ nav.links a {
   display: block; padding: 16px; border-radius: 12px; background: var(--crust);
   border: 1px solid var(--line); text-decoration: none; font-weight: 600;
 }
+.button {
+  display: inline-block; width: 100%; max-width: 360px; min-height: 52px; padding: 14px 20px;
+  border-radius: 12px; border: 0; font: inherit; font-weight: 600; cursor: pointer;
+}
+.button.dark { background: var(--ink); color: var(--yogurt); }
+.button.danger { background: #C62828; color: #fff; }
+.button.plain { background: transparent; color: var(--ember); }
 footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
 footer a { color: var(--muted); margin-right: 16px; }
 </style>
@@ -56,8 +63,10 @@ footer a { color: var(--muted); margin-right: 16px; }
 <h2>Dall&#x27;app, subito</h2>
 <ol><li>Apri Kebapp e vai su <strong>Profilo</strong>.</li><li>Tocca <strong>Elimina account</strong>, poi <strong>Elimina il mio account</strong>.</li><li>Se sei entrato con Apple su iPhone, l&#x27;app ti chiede di accedere di nuovo con Apple: serve a revocare l&#x27;accesso di Kebapp al tuo account Apple.</li></ol>
 <p>L&#x27;account viene eliminato subito.</p>
+<h2>Se sei entrato con Apple su Android</h2>
+<p>Su Android l&#x27;app non può confermare con Apple: elimina l&#x27;account dalla <a href="elimina-account-apple.html">pagina per gli account Apple</a>. Accedi di nuovo con Apple, confermi, e l&#x27;account viene eliminato subito, come dall&#x27;app.</p>
 <h2>Senza l&#x27;app, via email</h2>
-<p>Scrivi a <a href="mailto:kebapp.support@proton.me">kebapp.support@proton.me</a> con oggetto <strong>&quot;Elimina account&quot;</strong>, dall&#x27;indirizzo collegato al tuo account Apple o Google. Se con Apple hai scelto di nascondere l&#x27;email, scrivi dall&#x27;indirizzo a cui Apple inoltra i messaggi. Indica anche il tuo nickname. È la strada giusta anche se su Android sei entrato con Apple.</p>
+<p>Scrivi a <a href="mailto:kebapp.support@proton.me">kebapp.support@proton.me</a> con oggetto <strong>&quot;Elimina account&quot;</strong>, dall&#x27;indirizzo collegato al tuo account Apple o Google. Se con Apple hai scelto di nascondere l&#x27;email, scrivi dall&#x27;indirizzo a cui Apple inoltra i messaggi. Indica anche il tuo nickname.</p>
 <p>Rispondiamo all&#x27;indirizzo collegato all&#x27;account per essere sicuri che la richiesta sia tua, eliminiamo l&#x27;account entro 30 giorni e te lo confermiamo via email.</p>
 <h2>Cosa viene eliminato</h2>
 <ul><li>Identificativo dell&#x27;account Apple o Google e indirizzo email.</li><li>Nickname, punti e livello.</li><li>Voti e recensioni, con le foto.</li><li>Segnalazioni fatte e utenti bloccati.</li><li>Richieste di titolarità di un locale, con le foto delle prove.</li><li>Se eri titolare verificato di un locale: la titolarità e le tue risposte alle recensioni.</li></ul>
